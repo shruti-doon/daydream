@@ -1,0 +1,28 @@
+[project]
+name = "daydream"
+version = "0.1.0"
+description = "DAYDREAM: imagination-guided action selection and surprise-triggered replanning for cross-embodiment VLAs"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.2",
+  "numpy",
+  "hydra-core>=1.3",
+  "omegaconf>=2.3",
+]
+
+[project.optional-dependencies]
+# Only needed for feature caching (run on Kaggle, not locally)
+cache = ["transformers>=4.45", "lerobot"]
+track = ["wandb"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["daydream*"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

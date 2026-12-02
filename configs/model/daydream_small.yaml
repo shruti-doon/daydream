@@ -1,0 +1,18 @@
+trunk: cached           # cached = frozen-encoder features (stage 1). vlm = LoRA VLM (stage 2, see vlm_trunk.py)
+img_dim: 768            # SigLIP-base embedding size
+text_dim: 768
+num_embodiments: 2
+d_model: 384
+n_heads: 6
+trunk_layers: 4
+action_layers: 4
+world_layers: 4
+dropout: 0.1
+flow_steps: 10          # Euler steps when sampling actions
+tau_sampling: beta      # beta (emphasises noisy end, like pi0) | uniform
+use_embodiment_token: true
+use_world_model: true
+wm_grad_to_trunk: true  # let the predictive (world-model) loss shape the shared representation
+scorer_negatives_shuffled: 2
+scorer_negatives_noisy: 2
+scorer_noise_std: 0.5

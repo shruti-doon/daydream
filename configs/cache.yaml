@@ -1,0 +1,24 @@
+# Feature caching: run ONCE on a Kaggle GPU, then save the output as a Kaggle Dataset.
+encoder: google/siglip-base-patch16-224
+out_dir: ./cache
+batch_size: 128
+num_workers: 4
+device: cuda
+max_episodes: null      # set e.g. 200 for a quick first pass
+datasets:
+  # Verify repo ids / keys first with:  python scripts/inspect_dataset.py <repo_id>
+  - name: libero_franka
+    repo_id: HuggingFaceVLA/libero
+    image_key: observation.images.image
+    state_key: observation.state
+    action_key: action
+  - name: aloha_bimanual
+    repo_id: lerobot/aloha_sim_transfer_cube_human
+    image_key: observation.images.top
+    state_key: observation.state
+    action_key: action
+hydra:
+  run:
+    dir: ${out_dir}/.hydra_logs
+  job:
+    chdir: false

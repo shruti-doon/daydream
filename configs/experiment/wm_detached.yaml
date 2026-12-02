@@ -1,0 +1,5 @@
+# @package _global_
+# World model trained on top of a frozen-to-it trunk: does the predictive loss help the policy?
+run_name: abl_wm_detached
+model:
+  wm_grad_to_trunk: false

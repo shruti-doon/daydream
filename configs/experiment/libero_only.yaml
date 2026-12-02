@@ -1,0 +1,9 @@
+# @package _global_
+# Single-embodiment baseline (compare against the unified model on the same val set).
+run_name: abl_libero_only
+data:
+  embodiments:
+    - name: libero_franka
+      id: 0
+      cache_file: libero_franka.pt
+      weight: 1.0

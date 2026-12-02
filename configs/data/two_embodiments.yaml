@@ -1,0 +1,17 @@
+# Two embodiments with different action dimensionalities, trained in ONE model.
+# cache_dir holds the .pt files produced by scripts/cache_features.py
+cache_dir: ./cache
+chunk_size: 16          # action horizon H (also the world-model prediction horizon)
+max_action_dim: 14      # actions are zero-padded to this size + masked in the loss
+max_state_dim: 14
+val_fraction: 0.1       # fraction of EPISODES held out (split is by episode, never by frame)
+split_seed: 1234
+embodiments:
+  - name: libero_franka
+    id: 0
+    cache_file: libero_franka.pt
+    weight: 1.0         # sampling weight in the data mixture (ablate this!)
+  - name: aloha_bimanual
+    id: 1
+    cache_file: aloha_bimanual.pt
+    weight: 1.0

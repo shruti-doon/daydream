@@ -1,0 +1,13 @@
+# @package _global_
+# Data-mixture ablation: upweight the smaller embodiment.
+run_name: abl_mix_aloha_heavy
+data:
+  embodiments:
+    - name: libero_franka
+      id: 0
+      cache_file: libero_franka.pt
+      weight: 1.0
+    - name: aloha_bimanual
+      id: 1
+      cache_file: aloha_bimanual.pt
+      weight: 3.0

@@ -1,0 +1,8 @@
+# @package _global_
+run_name: abl_aloha_only
+data:
+  embodiments:
+    - name: aloha_bimanual
+      id: 1
+      cache_file: aloha_bimanual.pt
+      weight: 1.0

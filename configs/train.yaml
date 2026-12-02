@@ -1,0 +1,50 @@
+# Main training config. Override anything from the CLI, e.g.
+#   python scripts/train.py data.cache_dir=/kaggle/input/daydream-features trainer.steps=20000
+defaults:
+  - data: two_embodiments
+  - model: daydream_small
+  - _self_
+
+run_name: daydream
+seed: 0
+deterministic: false
+
+paths:
+  runs: ./runs
+
+trainer:
+  steps: 20000
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 0.05
+  warmup_steps: 500
+  grad_clip: 1.0
+  amp: true            # fp16 autocast on CUDA (T4/P100 have no bf16)
+  num_workers: 2
+  log_every: 50
+  eval_every: 2000
+  save_every: 2000
+  eval_batches: 20     # val batches per periodic eval (keeps evals cheap)
+  resume: null         # path to a checkpoint .pt to resume from
+
+loss:
+  action: 1.0
+  world: 1.0
+  scorer: 0.5
+  progress: 0.5
+
+eval:
+  ks: [1, 4, 8]        # number of imagined candidates for imagine-then-act
+  progress_weight: 0.5 # weight of the progress head in the selection score
+
+wandb:
+  enabled: false
+  project: daydream
+  entity: null
+  mode: online         # online | offline | disabled
+
+hydra:
+  run:
+    dir: ${paths.runs}/${run_name}/${now:%Y%m%d-%H%M%S}
+  job:
+    chdir: false

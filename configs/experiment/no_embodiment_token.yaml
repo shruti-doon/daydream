@@ -1,0 +1,5 @@
+# @package _global_
+# Does the unified model need to be told which body it controls?
+run_name: abl_no_embodiment_token
+model:
+  use_embodiment_token: false

@@ -1,0 +1,5 @@
+# @package _global_
+# Plain VLA baseline: no world model, no imagination (K is forced to 1).
+run_name: abl_no_world_model
+model:
+  use_world_model: false
