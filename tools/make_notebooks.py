@@ -8,7 +8,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1] / "notebooks"
 
 SETUP = '''# ==== EDIT THIS: your GitHub repo URL (public repo, or see README for private) ====
-REPO_URL = "https://github.com/YOUR_GITHUB_USERNAME/daydream.git"
+REPO_URL = "https://github.com/shruti-doon/daydream.git"
 BRANCH = "main"
 
 import os, subprocess
